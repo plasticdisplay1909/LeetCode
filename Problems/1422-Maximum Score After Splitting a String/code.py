@@ -1,19 +1,22 @@
 class Solution:
     def maxScore(self, s: str) -> int:
-        n=len(s)
+        """
+        Best = zero_left+one_right = zero_left + (one_total-one_left)
+        Since for a string one_total is constant
+        We need to maximize the value of zero_left - one_left
+        """
 
-        zero=[0]*(n+1)
-        for i in range(n):
-            zero[i+1]=zero[i]+(s[i]=='0')
-        # print(zero)
+        ## Maintains the number of 0's and 1's in left prefix
+        zero,one=0,0
+        best=float('-inf')
 
-        one=[0]*(n+1)
-        for i in range(n,0,-1):
-            one[i-1]=one[i]+(s[i-1]=='1')
-        # print(one)
+        
+        for i in range(len(s)):
+            if s[i]=='0': zero+=1
+            else: one+=1
 
-        count=[0]*(n+1)
-        for i in range(n+1):
-            count[i]=zero[i]+one[i]
-
-        return max(count[1:n])
+            # To avoid splitting at the last charecter
+            if i<len(s)-1:
+                best=max(best,zero-one)
+        
+        return best+one
